@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+scrapling[all]
+redis
+pydantic
+pydantic-settings
+python-dotenv
+httpx
+cachetools
+beautifulsoup4
+lxml
