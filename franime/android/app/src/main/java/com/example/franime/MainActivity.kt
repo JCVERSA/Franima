@@ -5,13 +5,10 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.LibraryBooks
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -24,9 +21,7 @@ import com.example.franime.ui.screens.browse.BrowseScreen
 import com.example.franime.ui.screens.detail.DetailScreen
 import com.example.franime.ui.screens.home.HomeScreen
 import com.example.franime.ui.screens.player.PlayerScreen
-import com.example.franime.ui.screens.settings.SettingsScreen
 import com.example.franime.ui.theme.FrAnimeTheme
-import com.example.franime.ui.theme.Primary
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -46,9 +41,7 @@ fun MainApp() {
     val navController = rememberNavController()
     val items = listOf(
         NavigationItem("Accueil", Screen.Home.route, Icons.Default.Home),
-        NavigationItem("Catalogue", Screen.Browse.route, Icons.Default.Search),
-        NavigationItem("Téléchargements", Screen.Downloads.route, Icons.Default.Download),
-        NavigationItem("Bibliothèque", Screen.Library.route, Icons.Default.LibraryBooks)
+        NavigationItem("Catalogue", Screen.Browse.route, Icons.Default.Search)
     )
 
     Scaffold(
@@ -69,11 +62,7 @@ fun MainApp() {
                                 launchSingleTop = true
                                 restoreState = true
                             }
-                        },
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = Primary,
-                            selectedTextColor = Primary
-                        )
+                        }
                     )
                 }
             }
@@ -91,12 +80,6 @@ fun MainApp() {
                     onAnimeClick = { slug -> navController.navigate(Screen.AnimeDetail.createRoute(slug)) }
                 )
             }
-            composable(Screen.Downloads.route) {
-                Text("Downloads Screen Placeholder", Modifier.padding(16.dp))
-            }
-            composable(Screen.Library.route) {
-                Text("Library Screen Placeholder", Modifier.padding(16.dp))
-            }
             composable(
                 route = Screen.AnimeDetail.route,
                 arguments = listOf(navArgument("slug") { type = NavType.StringType })
@@ -106,7 +89,7 @@ fun MainApp() {
                     onEpisodeClick = { slug, s, ep, lang ->
                         navController.navigate(Screen.Player.createRoute(slug, s, ep, lang))
                     },
-                    onDownloadEpisode = { _, _, _, _ -> /* TODO */ }
+                    onDownloadEpisode = { _, _, _, _ -> }
                 )
             }
             composable(

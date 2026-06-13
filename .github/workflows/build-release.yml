@@ -22,13 +22,12 @@ jobs:
 
     - name: Grant execute permission for gradlew
       run: chmod +x franime/android/gradlew
-      continue-on-error: true
 
     - name: Build with Gradle
-      run: cd franime/android && ./gradlew assembleRelease
+      run: cd franime/android && ./gradlew assembleDebug
 
     - name: Upload APK
       uses: actions/upload-artifact@v4
       with:
-        name: FrAnime-Release
-        path: franime/android/app/build/outputs/apk/release/*.apk
+        name: FrAnime-Debug
+        path: franime/android/app/build/outputs/apk/debug/*.apk
