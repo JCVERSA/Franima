@@ -1,0 +1,40 @@
+# Gradle
+.gradle/
+**/build/
+*.iml
+.idea/
+local.properties
+.DS_Store
+*.apk
+*.ap_
+*.dex
+*.class
+bin/
+gen/
+out/
+captures/
+.externalNativeBuild/
+.cxx/
+*.aar
+*.jks
+*.keystore
+
+# Android Studio
+*.swp
+*~
+*.bak
+*.tmp
+*.old
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.venv
+venv/
+ENV/
+
+# OS
+.DS_Store
+Thumbs.db
